@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Link para APK</title>
+<title>LINK PARA APK</title>
 <style>
 :root{--bg:#f4f5fb;--card:#fff;--text:#171a2b;--muted:#646a85;--line:#dfe1ee;--accent:#4b4ded;--on:#fff}
 @media (prefers-color-scheme:dark){:root{--bg:#0f1120;--card:#191c30;--text:#eceefa;--muted:#9aa0c0;--line:#2e3250;--accent:#8284ff;--on:#0f1120}}
@@ -30,12 +30,13 @@ button:disabled{opacity:.6;cursor:wait}
 #msg,#pubmsg{margin:12px 0 0}
 a{color:var(--accent)}
 a.btn{color:var(--on)}
+body,body :not(input){text-transform:uppercase}
+input::placeholder{text-transform:uppercase}
 </style>
 </head>
 <body>
 <main>
   <h1>Link para APK</h1>
-  <p class="muted">Cole um link e receba um aplicativo Android. Tudo é feito no seu aparelho; nada é enviado a servidores.</p>
 
   <form class="card" id="form">
     <label for="url">Link do site</label>
@@ -61,23 +62,20 @@ a.btn{color:var(--on)}
       <p class="muted" id="info"></p>
       <a class="btn" id="download">Baixar APK</a>
       <button type="button" id="shareApk">Compartilhar APK</button>
-      <p class="muted" style="margin-top:12px">Para instalar, abra o arquivo no Android e permita "instalar apps desconhecidos" quando o sistema pedir.</p>
     </div>
 
     <div class="card">
       <h2>QR code para baixar o APK</h2>
-      <p class="muted">O APK precisa estar na internet para o QR code baixá-lo. Publique no seu GitHub (em um repositório <b>público</b>: qualquer pessoa poderá baixar o arquivo).</p>
       <label for="repo">Repositório</label>
       <input id="repo" placeholder="usuario/repositorio" autocomplete="off" autocapitalize="off" spellcheck="false">
       <label for="token">Token do GitHub</label>
       <input id="token" type="password" placeholder="github_pat_..." autocomplete="off">
-      <p class="muted"><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Criar token</a>: escolha só esse repositório e a permissão Contents: Read and write. O token não é salvo e só é enviado ao GitHub.</p>
+      <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">criar token</a>
       <button type="button" id="publish">Publicar APK e gerar QR code</button>
       <p id="pubmsg" role="status"></p>
 
       <div id="qrbox" hidden>
         <canvas id="qr"></canvas>
-        <p class="muted" id="qrtext"></p>
         <button type="button" class="alt" id="saveQr">Baixar QR code</button>
         <button type="button" class="alt" id="shareLink">Compartilhar link do APK</button>
       </div>
@@ -2589,7 +2587,7 @@ function drawQr() {
   qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
   const q = qrcode(0, 'H'); // correção alta: o ícone pode cobrir o centro
   try { q.addData(link); q.make(); }
-  catch (e) { $('qrtext').textContent = 'Link longo demais para um QR code.'; return; }
+  catch (e) { $('qrbox').hidden = true; $('pubmsg').textContent = 'link longo demais'; return; }
   const n = q.getModuleCount(), cell = Math.max(6, Math.floor(800 / (n + 8)));
   const c = $('qr'), g = c.getContext('2d');
   c.width = c.height = (n + 8) * cell;
@@ -2603,7 +2601,6 @@ function drawQr() {
   g.fillStyle = '#fff';
   g.fillRect(p - cell, p - cell, s + cell * 2, s + cell * 2);
   g.drawImage($('preview'), p, p, s, s);
-  $('qrtext').textContent = 'Escaneie para baixar o APK: ' + link;
 }
 $('hosted').oninput = drawQr;
 
@@ -2644,7 +2641,6 @@ $('shareApk').onclick = async () => {
     catch (e) { if (e.name === 'AbortError') return; }
   }
   $('download').click();
-  alert('Este navegador não permite compartilhar arquivos APK direto da página. O arquivo foi baixado: abra Downloads e toque em Compartilhar.');
 };
 
 $('saveQr').onclick = () => {
@@ -2659,9 +2655,9 @@ $('shareLink').onclick = async () => {
     const url = normalize($('hosted').value);
     if (navigator.share) return await navigator.share({ title: app.name, url });
     await navigator.clipboard.writeText(url);
-    alert('Link copiado.');
+    alert('LINK COPIADO');
   } catch (e) {
-    if (e.name !== 'AbortError') alert('Não foi possível compartilhar: ' + e.message);
+    if (e.name !== 'AbortError') alert('NÃO FOI POSSÍVEL COMPARTILHAR: ' + e.message);
   }
 };
 
